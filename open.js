@@ -2,7 +2,7 @@ const form = document.querySelector('form');
 const statusLine = document.querySelector('[role=status]');
 let deckKey;
 navigator.serviceWorker?.addEventListener('message', event => {
-  if(event.data === 'deck-key') event.ports[0]?.postMessage(deckKey);
+  if(event.source?.scriptURL === new URL('./worker.js', location.href).href && event.data === 'deck-key') event.ports[0]?.postMessage(deckKey);
 });
 form.onsubmit = async event => {
   event.preventDefault();
