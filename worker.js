@@ -27,7 +27,7 @@ async function serve(event){
   if(!key)return new Response('Locked',{status:403});
   const name=new TextEncoder().encode(rel);
   const id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',name)),v=>v.toString(16).padStart(2,'0')).join('');
-  const response=await fetch(new URL('data/'+id+(rel === 'assets/player/main.js' ? '?v=inline-1' : '?v=abyaudit-2'),root));
+  const response=await fetch(new URL('data/'+id+(rel === 'assets/player/main.js' ? '?v=navigation-1' : '?v=abyaudit-2'),root));
   if(!response.ok)return new Response('Missing asset',{status:404});
   const data=new Uint8Array(await response.arrayBuffer());
   let plain;

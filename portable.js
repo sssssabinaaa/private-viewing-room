@@ -6,7 +6,7 @@ async function prepareMobilePlayer(key, report) {
     const name = new TextEncoder().encode(path.normalize('NFC'));
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', name));
     const id = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
-    const response = await fetch('data/' + id + (path === 'assets/player/main.js' ? '?v=inline-1' : '?v=abyaudit-2'));
+    const response = await fetch('data/' + id + (path === 'assets/player/main.js' ? '?v=navigation-1' : '?v=abyaudit-2'));
     if (!response.ok) throw new Error('Could not download the presentation. Please try again.');
     const bytes = new Uint8Array(await response.arrayBuffer());
     let plain;
