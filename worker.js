@@ -5,7 +5,7 @@ self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(clients.claim()));
 async function getKey(event) {
   let client = event.clientId && await clients.get(event.clientId);
-  if (client?.url.startsWith(base) && keys.has(client.id)) return keys.get(client.id);
+  if (client?.url?.startsWith(base) && keys.has(client.id)) return keys.get(client.id);
   const all = await clients.matchAll({type:'window',includeUncontrolled:true});
   const owners = all.filter(c => c.url === root || c.url === root+'index.html');
   if(client) owners.sort((a,b)=>Number(b.id===client.id)-Number(a.id===client.id));
