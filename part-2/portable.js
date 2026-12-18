@@ -22,11 +22,11 @@ async function prepareMobilePlayer(key, report) {
   try {
     window.downloadFile=async path=>{if(!urls.has(path))await load(path);return urls.get(path)};
     const header = JSON.parse(await (await load('assets/header.json')).text());
-    const files = new Set(['Compare.html','assets/player/main.js', 'assets/player/pdfjs/pdf.worker.min.js']);
+    window.autoPlaySlides = []; const files = new Set(['Compare.html','assets/player/main.js', 'assets/player/pdfjs/pdf.worker.min.js']);
     for (const slide of header.slideList) {
       const dir = 'assets/' + slide + '/';
       const info = JSON.parse(await (await load(dir + slide + '.json')).text());
-      files.add(dir + 'thumbnail.jpeg');
+      window.autoPlaySlides.push(!!info.events?.[0]?.automaticPlay); files.add(dir + 'thumbnail.jpeg');
       for (const asset of Object.values(info.assets)) {
         for (const file of Object.values(asset.url || {})) files.add(dir + file);
       }
