@@ -1,0 +1,10 @@
+[hidden]{display:none!important}
+nav{position:fixed;z-index:3;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:3px;align-items:center;padding:4px;border-radius:30px;background:#161619ed;color:white;box-shadow:0 2px 15px #0002;transition:opacity .18s}
+nav.quiet:not(:hover):not(:focus-within){opacity:0}
+nav button{width:39px;height:38px;padding:0;border:0;background:transparent;color:inherit;font-size:20px;border-radius:22px;margin:0}
+nav button:disabled{opacity:.32;cursor:default}
+nav button:hover:enabled{background:#ffffff24}
+nav span{white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums;padding:0 8px}
+body.demo{background:#f4f4f6}
+body.demo #comparison{background:#f4f4f6;height:calc(100% - 72px - env(safe-area-inset-bottom))}
+body.demo nav{bottom:max(14px,env(safe-area-inset-bottom))}
